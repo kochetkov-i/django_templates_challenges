@@ -13,24 +13,26 @@
           <thead>
             <tr>
               <th scope="col">Name</th>
-              <th scope="col">Week 1 completed</th>
-              <th scope="col">Week 2 completed</th>
-              <th scope="col">Week 3 completed</th>
+              {% for key in performances.0.keys %}
+                {% if key|slice:":4" == "week" %}
+                   <th scope="col">Week {{ key|slice:"4:5" }} completed</th>
+                {% endif %}
+              {% endfor %}
             </tr>
           </thead>
           <tbody>
+          {% for performance in performances %}
             <tr>
-              <th scope="row">Jack</th>
-              <td>✅</td>
-              <td>✅</td>
-              <td>❌</td>
+              <th scope="row">{{ performance.student_name }}</th>
+              {% with performance.items as items %}
+                {% for key, value in items %}
+                  {% if key|slice:":4" == "week" %}
+                    <td>{% if value %}✅{% else %}❌{% endif %}</td>
+                  {% endif %}
+                {% endfor %}
+              {% endwith %}
             </tr>
-            <tr>
-              <th scope="row">Jill</th>
-              <td>❌</td>
-              <td>❌</td>
-              <td>✅</td>
-            </tr>
+          {% endfor %}
           </tbody>
         </table>
       </article>
