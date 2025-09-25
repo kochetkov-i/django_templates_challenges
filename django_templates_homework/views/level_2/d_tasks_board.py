@@ -14,4 +14,10 @@ def tasks_board_view(request: HttpRequest) -> HttpResponse:
         {"title": "Застелить кровать", "status": "in_progress"},
         {"title": "Купить продуктов", "status": "todo"},
     ]
-    return render(request, 'level_2/tasks_board.html', context={"tasks": tasks})
+    status_mapping = [
+        {"ru": "В процессе", "en": "in_progress"},
+        {"ru": "К выполнению", "en": "todo"},
+        {"ru": "Выполнено", "en": "done"},
+    ]
+    context = {"tasks": tasks, 'status_mapping': status_mapping}
+    return render(request, 'level_2/tasks_board.html', context=context)
